@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Memoize Interactive Algorithm Visualizer</title>
+  <desc id="desc">Learn algorithms and data structures through interactive visualizations.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#93c5fd"/>
+      <stop offset="1" stop-color="#4338ca"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <circle cx="965" cy="120" r="190" fill="#fff" opacity=".08"/>
+  <circle cx="1040" cy="510" r="260" fill="#fff" opacity=".07"/>
+  <g fill="none" stroke="#fff" stroke-width="4" opacity=".3">
+    <path d="M760 155h180v180H760z"/>
+    <path d="M850 335v105M760 245h-95M940 245h95"/>
+    <circle cx="850" cy="245" r="38"/>
+    <circle cx="665" cy="245" r="28"/>
+    <circle cx="1035" cy="245" r="28"/>
+    <circle cx="850" cy="440" r="28"/>
+  </g>
+  <text x="90" y="250" fill="#fff" font-family="Arial, sans-serif" font-size="92" font-weight="700">Memoize</text>
+  <text x="96" y="330" fill="#eef2ff" font-family="Arial, sans-serif" font-size="38">Interactive Algorithm Visualizer</text>
+  <text x="96" y="402" fill="#e0e7ff" font-family="Arial, sans-serif" font-size="26">See sorting, graphs, trees, and data structures in action.</text>
+</svg>
