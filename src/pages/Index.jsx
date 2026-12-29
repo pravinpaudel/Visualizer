@@ -3,6 +3,7 @@ import { ChevronRight, Search, Layers, GitBranch, Database, SortAsc, Network, Co
 import Layout from '../components/Layout';
 import { NavLink } from 'react-router-dom';
 import FeatureCard from '../components/FeatureCard';
+import SEO from '../components/SEO';
 
 // Main Home Page Component
 export default function HomePage() {
@@ -185,15 +186,25 @@ export default function HomePage() {
     { id: 'technique', name: 'Techniques', icon: <Code size={18} /> }
   ];
 
-  // Handle algorithm card click
-  const handleAlgorithmClick = (algorithmId) => {
-    // In a real app, this would navigate to the algorithm visualizer page
-    console.log(`Navigating to ${algorithmId} visualizer`);
-    window.location.href = `/${algorithmId}`;
-  };
-
   return (
     <Layout>
+      <SEO
+        title="Interactive Algorithm Visualizer | Memoize"
+        description="Learn algorithms and data structures with interactive, step-by-step visualizations for sorting, graphs, trees, union-find, and backtracking."
+        path="/"
+        structuredData={{
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'Memoize',
+          url: new URL('/', import.meta.env.VITE_SITE_URL || window.location.origin).href,
+          description: 'Interactive algorithm and data structure visualizations for learning computer science concepts.',
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: { '@type': 'EntryPoint', urlTemplate: `${import.meta.env.VITE_SITE_URL || window.location.origin}/?q={search_term_string}` },
+            'query-input': 'required name=search_term_string',
+          },
+        }}
+      />
       {/* Hero Section with Glassmorphism */}
       <div className="bg-gradient-to-b from-blue-300 to-indigo-600 relative overflow-hidden mt-17">
         <div className="absolute inset-0">
@@ -272,9 +283,9 @@ export default function HomePage() {
         ) : filteredAlgorithms.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredAlgorithms.map(algorithm => (
-              <div
+              <NavLink
                 key={algorithm.id}
-                onClick={() => handleAlgorithmClick(algorithm.id)}
+                to={`/${algorithm.id}`}
                 className="bg-white/80 backdrop-blur-sm rounded-xl shadow-md hover:shadow-lg transition-all duration-300 
                            cursor-pointer overflow-hidden group"
               >
@@ -301,7 +312,7 @@ export default function HomePage() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </NavLink>
             ))}
           </div>
         ) : (

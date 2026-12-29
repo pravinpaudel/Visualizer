@@ -36,6 +36,10 @@ Algorithm Visualizer is a React-based web application that helps users understan
 2. Select a category from the sidebar to filter algorithms.
 3. Click on an algorithm card to view its visualization and details.
 
+## SEO deployment configuration
+
+Set `VITE_SITE_URL` to the public origin before deploying (for example, `https://your-domain.com`). This keeps canonical URLs and social preview URLs correct on production pages. After deployment, submit the production origin in Google Search Console and verify that `/robots.txt` is accessible.
+
 ## Project Structure
 1. src/pages/Index.jsx: Main page that displays the list of algorithms and handles filtering and searching.
 2. src/components: Contains reusable components such as algorithm cards and category filters.
